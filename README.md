@@ -17,6 +17,15 @@ API REST para cadastro de usuários, autenticação JWT e CRUD de veículos.
 - `VehicleManagement.Application`
 - `VehicleManagement.Domain`
 - `VehicleManagement.Infra`
+- `VehicleManagement.UnitTests`
+- `VehicleManagement.IntegrationTests`
+
+## Testes Automatizados
+Status atual da fase de testes:
+- Projetos de teste criados e adicionados na solution.
+- Suíte de UnitTests enxuta, focada em pontos sensíveis do domínio (validações críticas, autenticação e regras de negócio).
+- Projeto de IntegrationTests criado e compilando (com teste placeholder inicial).
+
 
 ## Como executar
 1. Entre na pasta da API:
@@ -49,7 +58,7 @@ No startup, o seed cria um usuário admin (se ainda não existir):
 Bearer SEU_TOKEN_AQUI
 ```
 5. Confirme em **Authorize** e depois **Close**.
-6. Chame endpoints de `Veiculos` normalmente.
+6. Chame endpoints de `Veículos` normalmente.
 
 ## Endpoints e exemplos JSON
 
@@ -202,6 +211,12 @@ DELETE /api/veiculos/f7256e3d-6e2b-4f3e-a5ec-8ef35b996b5b
 ```
 
 Response `204 No Content`
+
+Execução dos testes (na raiz do repositório):
+```bash
+dotnet test VehicleManagement.WebApi/VehicleManagement.WebApi.sln
+```
+
 ## Roadmap e Milestones
 As entregas foram planejadas e executadas por fases, com rastreabilidade no GitHub.
 
