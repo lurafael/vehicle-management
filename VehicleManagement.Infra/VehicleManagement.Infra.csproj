@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\VehicleManagement.Application\VehicleManagement.Application.csproj" />
     <ProjectReference Include="..\VehicleManagement.Domain\VehicleManagement.Domain.csproj" />
   </ItemGroup>
 
