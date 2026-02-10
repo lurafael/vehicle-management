@@ -14,4 +14,9 @@
     <Folder Include="Controllers\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\VehicleManagement.Application\VehicleManagement.Application.csproj" />
+    <ProjectReference Include="..\VehicleManagement.Infra\VehicleManagement.Infra.csproj" />
+  </ItemGroup>
+
 </Project>
