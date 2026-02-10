@@ -18,7 +18,7 @@ public class ObterUsuarioPorIdQueryHandler(
         var usuario = await _usuarioRepository.ObterPorIdAsync(request.Id);
         if (usuario is null)
         {
-            throw new NotFoundException("Usuario nao encontrado.");
+            throw new NotFoundException("Usuário não encontrado.");
         }
 
         return _mapper.Map<UsuarioResponse>(usuario);

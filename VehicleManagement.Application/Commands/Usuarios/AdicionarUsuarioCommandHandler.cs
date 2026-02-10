@@ -21,7 +21,7 @@ public class AdicionarUsuarioCommandHandler(
     {
         if (await _usuarioRepository.LoginJaExisteAsync(request.Login))
         {
-            throw new BusinessException("Ja existe um usuario com este login.");
+            throw new BusinessException("Já existe um usuário com este login.");
         }
 
         var usuario = new Usuario

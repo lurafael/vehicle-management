@@ -8,15 +8,15 @@ public class AdicionarUsuarioCommandValidator : AbstractValidator<AdicionarUsuar
     public AdicionarUsuarioCommandValidator()
     {
         RuleFor(command => command.Nome)
-            .NotEmpty().WithMessage("Nome e obrigatorio.")
-            .MinimumLength(3).WithMessage("Nome deve ter no minimo 3 caracteres.");
+            .NotEmpty().WithMessage("Nome é obrigatório.")
+            .MinimumLength(3).WithMessage("Nome deve ter no mínimo 3 caracteres.");
 
         RuleFor(command => command.Login)
-            .NotEmpty().WithMessage("Login e obrigatorio.")
-            .MinimumLength(3).WithMessage("Login deve ter no minimo 3 caracteres.");
+            .NotEmpty().WithMessage("Login é obrigatório.")
+            .MinimumLength(3).WithMessage("Login deve ter no mínimo 3 caracteres.");
 
         RuleFor(command => command.Senha)
-            .NotEmpty().WithMessage("Senha e obrigatoria.")
-            .MinimumLength(6).WithMessage("Senha deve ter no minimo 6 caracteres.");
+            .NotEmpty().WithMessage("Senha é obrigatória.")
+            .MinimumLength(6).WithMessage("Senha deve ter no mínimo 6 caracteres.");
     }
 }
