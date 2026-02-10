@@ -9,15 +9,16 @@ public class AppDbContext : DbContext
     {
     }
 
-    public DbSet<User> Users => Set<User>();
-    public DbSet<Vehicle> Vehicles => Set<Vehicle>();
+    public DbSet<Usuario> Usuarios => Set<Usuario>();
+    public DbSet<Veiculo> Veiculos => Set<Veiculo>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<User>()
+        modelBuilder.Entity<Usuario>()
             .HasIndex(user => user.Login)
             .IsUnique();
 
         base.OnModelCreating(modelBuilder);
     }
 }
+

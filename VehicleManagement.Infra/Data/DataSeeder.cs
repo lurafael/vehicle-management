@@ -1,4 +1,4 @@
-using VehicleManagement.Domain.Entities;
+﻿using VehicleManagement.Domain.Entities;
 
 namespace VehicleManagement.Infra.Data;
 
@@ -6,23 +6,25 @@ public static class DataSeeder
 {
     public static void SeedData(AppDbContext context)
     {
-        var adminExists = context.Users.Any(user => user.Login == "admin");
+        var adminExists = context.Usuarios.Any(user => user.Login == "admin");
         if (adminExists)
         {
             return;
         }
 
-        var admin = new User
+        var admin = new Usuario
         {
             Id = Guid.NewGuid(),
-            Name = "Administrador",
+            Nome = "Administrador",
             Login = "admin",
-            Password = BCrypt.Net.BCrypt.HashPassword("admin123"),
-            AddDate = DateTime.UtcNow,
-            AlterDate = null
+            Senha = BCrypt.Net.BCrypt.HashPassword("admin123"),
+            DataCriacao = DateTime.UtcNow,
+            DataAlteracao = null
         };
 
-        context.Users.Add(admin);
+        context.Usuarios.Add(admin);
         context.SaveChanges();
     }
 }
+
+
