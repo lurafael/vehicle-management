@@ -53,6 +53,21 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
     }
 
     [Fact]
+    public async Task Post_Usuarios_Deve_Retornar_BadRequest_Quando_Invalido()
+    {
+        var request = new
+        {
+            nome = "ab",
+            login = "xy",
+            senha = "12345"
+        };
+
+        var response = await _client.PostAsJsonAsync("/api/usuarios", request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+    }
+
+    [Fact]
     public async Task Post_Auth_Login_Deve_Retornar_Ok_Com_Token_Quando_Valido()
     {
         var response = await _client.PostAsJsonAsync("/api/auth/login", new
@@ -107,6 +122,25 @@ public class ApiIntegrationTests : IClassFixture<WebApplicationFactory<Program>>
 
         Assert.Equal(HttpStatusCode.Created, createResponse.StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, notFoundResponse.StatusCode);
+    }
+
+    [Fact]
+    public async Task Post_Veiculos_Deve_Retornar_BadRequest_Quando_Invalido()
+    {
+        var token = await ObterTokenAdminAsync();
+        _client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        var request = new
+        {
+            descricao = "",
+            marca = 999,
+            modelo = "",
+            valor = -1m
+        };
+
+        var response = await _client.PostAsJsonAsync("/api/veiculos", request);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
     private async Task<string> ObterTokenAdminAsync()
