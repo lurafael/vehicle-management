@@ -19,7 +19,7 @@ public class AtualizarVeiculoCommandHandler(
         var veiculo = await _veiculoRepository.ObterPorIdAsync(request.Id);
         if (veiculo is null)
         {
-            throw new NotFoundException("Veiculo nao encontrado.");
+            throw new NotFoundException("Veículo não encontrado.");
         }
 
         veiculo.Descricao = request.Descricao;

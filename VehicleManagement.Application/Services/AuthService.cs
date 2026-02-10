@@ -15,7 +15,7 @@ public class AuthService(IConfiguration configuration) : IAuthService
     public string GerarTokenJwt(Usuario usuario)
     {
         var secret = _configuration["Jwt:Secret"]
-            ?? throw new InvalidOperationException("Jwt:Secret nao configurado.");
+            ?? throw new InvalidOperationException("Jwt:Secret não configurado.");
 
         var issuer = _configuration["Jwt:Issuer"];
         var audience = _configuration["Jwt:Audience"];

@@ -14,7 +14,7 @@ public class ExcluirVeiculoCommandHandler(
         var veiculo = await _veiculoRepository.ObterPorIdAsync(request.Id);
         if (veiculo is null)
         {
-            throw new NotFoundException("Veiculo nao encontrado.");
+            throw new NotFoundException("Veículo não encontrado.");
         }
 
         await _veiculoRepository.RemoverAsync(request.Id);
