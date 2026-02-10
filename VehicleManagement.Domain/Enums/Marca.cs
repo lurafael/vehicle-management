@@ -1,6 +1,6 @@
 namespace VehicleManagement.Domain.Enums;
 
-public enum Brand
+public enum Marca
 {
     Fiat = 1,
     Ford = 2,
@@ -11,3 +11,4 @@ public enum Brand
     Hyundai = 7,
     Nissan = 8
 }
+
