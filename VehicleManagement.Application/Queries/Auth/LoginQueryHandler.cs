@@ -20,13 +20,13 @@ public class LoginQueryHandler(
         var usuario = await _usuarioRepository.ObterPorLoginAsync(request.Login);
         if (usuario is null)
         {
-            throw new UnauthorizedException("Credenciais invalidas.");
+            throw new UnauthorizedException("Credenciais inválidas.");
         }
 
         var senhaValida = _passwordHasher.VerifyPassword(request.Senha, usuario.Senha);
         if (!senhaValida)
         {
-            throw new UnauthorizedException("Credenciais invalidas.");
+            throw new UnauthorizedException("Credenciais inválidas.");
         }
 
         var token = _authService.GerarTokenJwt(usuario);

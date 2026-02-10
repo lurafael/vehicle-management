@@ -8,9 +8,9 @@ public class LoginQueryValidator : AbstractValidator<LoginQuery>
     public LoginQueryValidator()
     {
         RuleFor(query => query.Login)
-            .NotEmpty().WithMessage("Login e obrigatorio.");
+            .NotEmpty().WithMessage("Login é obrigatório.");
 
         RuleFor(query => query.Senha)
-            .NotEmpty().WithMessage("Senha e obrigatoria.");
+            .NotEmpty().WithMessage("Senha é obrigatória.");
     }
 }
