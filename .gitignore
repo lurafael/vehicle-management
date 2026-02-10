@@ -1,0 +1,102 @@
+﻿################################################################################
+# VehicleManagement - .NET / C# / IDE / Build artifacts
+################################################################################
+
+# Visual Studio / VS cache
+.vs/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Aa]rtifacts/
+out/
+
+# Test results and coverage
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage.*
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio profiler
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# ReSharper / Rider
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user
+.idea/
+
+# VS Code (keep shared configs if needed)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+.nuget/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dotnet local tools/cache
+.dotnet/
+
+# Node/npm artifacts (in case frontend tooling is used)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*~
+
+# Local environment overrides
+.env
+.env.*
+
+# Generated files
+Generated/
+
+# SQL Server local db files
+*.mdf
+*.ldf
+
+# Azure Functions local settings
+local.settings.json
+
+# Publish profiles (often contain local/deploy specifics)
+*.pubxml.user
+*.publishsettings
+
+# Backup/merge artifacts
+*.orig
+*.rej
