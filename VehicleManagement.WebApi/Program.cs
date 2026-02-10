@@ -1,4 +1,5 @@
 using VehicleManagement.Application.Commands.Usuarios;
+using VehicleManagement.Application.Behaviors;
 using VehicleManagement.Application.Mappings;
 using VehicleManagement.Application.Services;
 using VehicleManagement.Application.Services.Interfaces;
@@ -9,6 +10,7 @@ using VehicleManagement.Infra.Repositories;
 using VehicleManagement.WebApi.Middleware;
 using System.Text;
 using FluentValidation;
+using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -23,6 +25,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseInMemoryDatabase("VehiclesDb"));
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(AdicionarUsuarioCommand).Assembly));
 builder.Services.AddValidatorsFromAssembly(typeof(LoginQueryValidator).Assembly);
+builder.Services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
 builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
 builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
 builder.Services.AddScoped<IVeiculoRepository, VeiculoRepository>();
